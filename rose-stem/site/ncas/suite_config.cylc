@@ -5,11 +5,17 @@
 {# ########################################################################### #}
 {% do LOG.debug("Entered site/ncas/suite_config.cylc") %}
 
+{% if USE_TOKENS is not defined %}
+{%   set USE_TOKENS = True %}
+{% endif %}
+
+
     [[NCAS_ORIG]]
         platform = localhost
         [[[environment]]]
-            SSH_AUTH_SOCK=/tmp/ssh-3AAKm4djWiYp/agent.861041
-            SSH_AGENT_PID=861042
+{#            USE_TOKENS = {{ USE_TOKENS }}            #}
+{#            SSH_AUTH_SOCK=/tmp/ssh-3AAKm4djWiYp/agent.861041#}
+{#            SSH_AGENT_PID=861042#}
 
 
 

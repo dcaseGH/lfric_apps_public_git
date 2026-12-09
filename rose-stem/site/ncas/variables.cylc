@@ -5,6 +5,10 @@
 {# ########################################################################### #}
 {% do LOG.debug("Entered site/ncas/variables.cylc") %}
 
+{% if USE_TOKENS is true | default(false) %}
+    {% do site_vars.update({"USE_TOKENS": true }) %}
+{% endif %}
+
 {% do site_vars.update({"known_applications": ["lfric_atm",
                                                "mesh"]}) %}
 
